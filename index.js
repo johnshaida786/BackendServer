@@ -24,11 +24,11 @@ app.get("/", (req, res) =>
   res.json({ success: true, message: "Hospital Appointment API is running.", data: { time: new Date().toISOString() } })
 );
 
-app.use("/", require("./routes/authRoutes"));
-app.use("/", require("./routes/doctorRoutes"));
-app.use("/", require("./routes/patientRoutes"));
-app.use("/", require("./routes/availabilityRoutes"));
-app.use("/", require("./routes/appointmentRoutes"));
+app.use("/api", require("./routes/authRoutes"));
+app.use("/api", require("./routes/doctorRoutes"));
+app.use("/api", require("./routes/patientRoutes"));
+app.use("/api", require("./routes/availabilityRoutes"));
+app.use("/api", require("./routes/appointmentRoutes"));
 
 const { notFound, errorHandler } = require("./middleware/errorHandler");
 app.use(notFound);
